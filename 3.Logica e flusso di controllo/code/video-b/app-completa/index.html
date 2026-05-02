@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- Applicazione: Quiz JavaScript Interattivo — Video B lezione: 3.Logica e flusso di controllo -->
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz JavaScript</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- ═══════════════════════════════════════════════════════
+         SCHERMATA 1: Benvenuto
+         Mostrata all'avvio del quiz
+    ════════════════════════════════════════════════════════ -->
+    <div id="schermata-benvenuto">
+      <h1>Quiz JavaScript</h1>
+      <p class="sottotitolo">Metti alla prova le tue conoscenze!</p>
+
+      <!-- Campo opzionale per il nome — useremo ?? per il fallback -->
+      <div class="campo-nome">
+        <label for="nome-utente">Il tuo nome (opzionale):</label>
+        <input type="text" id="nome-utente" placeholder="Es. Mario Rossi">
+      </div>
+
+      <button id="btn-inizia">Inizia il Quiz</button>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SCHERMATA 2: Domanda
+         Nascosta all'inizio (classe "nascosto"), mostrata durante il quiz
+    ════════════════════════════════════════════════════════ -->
+    <div id="schermata-domanda" class="nascosto">
+      <!-- Barra di progresso in alto -->
+      <div class="progresso">
+        <span id="numero-domanda">Domanda 1 di 5</span>
+        <span id="punteggio-corrente">Punteggio: 0</span>
+      </div>
+
+      <!-- Card con domanda e opzioni -->
+      <div class="card-domanda">
+        <p id="testo-domanda">Testo della domanda...</p>
+        <!-- Le opzioni vengono generate dinamicamente da script.js con un ciclo for -->
+        <div id="opzioni-risposta"></div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════
+         SCHERMATA 3: Risultati
+         Nascosta all'inizio, mostrata al termine del quiz
+    ════════════════════════════════════════════════════════ -->
+    <div id="schermata-risultati" class="nascosto">
+      <h2 id="titolo-risultato">I tuoi risultati</h2>
+
+      <!-- Punteggio grande al centro -->
+      <div class="riquadro-punteggio">
+        <span id="punteggio-finale">0</span>
+        <span class="divisore">/</span>
+        <span id="totale-domande">5</span>
+      </div>
+
+      <!-- Messaggio in base al risultato (generato con switch) -->
+      <p id="messaggio-risultato"></p>
+      <!-- Badge con il nome utente (usa || per il fallback) -->
+      <p id="badge-utente"></p>
+
+      <button id="btn-rigioca">Gioca ancora</button>
+    </div>
+
+  </div>
+
+  <!-- Il file JavaScript viene caricato per ultimo (dopo l'HTML) -->
+  <script src="script.js"></script>
+</body>
+</html>
